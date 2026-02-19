@@ -1,0 +1,225 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escaneo Completo - SprintMicroservicioCapaAccesoDatos</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a33;
+      --text: #e8eefc;
+      --muted: #9fb0d1;
+      --ok: #2ecc71;
+      --warn: #f1c40f;
+      --bad: #ff6b6b;
+      --line: #2a3a66;
+      --accent: #5da9ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, #18274f 0%, var(--bg) 45%);
+      color: var(--text);
+      font-family: Segoe UI, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    h1, h2, h3 { margin: 0 0 10px; }
+    h1 { font-size: 28px; color: #ffffff; }
+    h2 { font-size: 20px; color: #dfe9ff; margin-top: 8px; }
+    h3 { font-size: 16px; color: #d7e4ff; margin-top: 14px; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    code, pre {
+      background: #0a142d;
+      border: 1px solid #243763;
+      border-radius: 8px;
+      color: #cfe1ff;
+      font-family: Consolas, Monaco, monospace;
+    }
+    code { padding: 2px 6px; }
+    pre { padding: 12px; overflow-x: auto; white-space: pre-wrap; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #122149; }
+    .tag { display: inline-block; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <h1>Escaneo Completo del Proyecto</h1>
+      <p class="muted">Proyecto: <code>SprintMicroservicioCapaAccesoDatos</code> | Fecha de escaneo: <strong>2026-02-19</strong></p>
+      <p>Este documento resume como esta construido el proyecto, que funciona en este entorno, que no funciona y como integrar login desde una app externa.</p>
+    </section>
+
+    <section class="card">
+      <h2>Resumen Ejecutivo</h2>
+      <div class="grid">
+        <div class="kpi"><div class="tag">Backend principal</div><p class="bad">No compilable hoy</p><p class="muted">Falla en TypeScript (muchos errores).</p></div>
+        <div class="kpi"><div class="tag">Tests Jest</div><p class="bad">Fallan al iniciar</p><p class="muted">Error TS en <code>jwt.service.ts</code>.</p></div>
+        <div class="kpi"><div class="tag">Servidor simple en memoria</div><p class="ok">Funciona</p><p class="muted">Login, token, /me y usuarios probados OK.</p></div>
+        <div class="kpi"><div class="tag">Integracion login externa</div><p class="warn">Posible hoy en modo simple</p><p class="muted">Para backend principal primero hay que corregir compilacion.</p></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Arquitectura Detectada</h2>
+      <ul>
+        <li><strong>Backend principal:</strong> <code>data-access-gateway</code> (Node.js + Express + TypeScript + PostgreSQL + Redis + JWT + Socket.IO).</li>
+        <li><strong>Front admin:</strong> <code>data-access-gateway/admin-dashboard</code> (React + MUI).</li>
+        <li><strong>Frontend adicional:</strong> <code>data-access-dashboard/src</code> (codigo parcial sin <code>package.json</code> en su carpeta).</li>
+        <li><strong>Alternativas de servidor:</strong> <code>simple-server-memory.js</code>, <code>simple-server.js</code>, <code>simple-user-server.js</code>.</li>
+      </ul>
+      <h3>Rutas API v1 registradas en backend principal</h3>
+      <p><code>/api/v1/auth</code>, <code>/users</code>, <code>/applications</code>, <code>/roles</code>, <code>/data</code>, <code>/monitoring</code>, <code>/kong</code>, <code>/cache</code>, <code>/websocket</code>, <code>/audit</code>, <code>/alerts</code>.</p>
+    </section>
+
+    <section class="card">
+      <h2>Pruebas Ejecutadas (reales en este entorno)</h2>
+      <table>
+        <thead>
+          <tr><th>Prueba</th><th>Comando</th><th>Resultado</th><th>Detalle relevante</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Conectividad servidor 3000</td>
+            <td><code>Invoke-WebRequest http://localhost:3000/health</code></td>
+            <td class="bad">FAIL</td>
+            <td>No habia servidor corriendo.</td>
+          </tr>
+          <tr>
+            <td>Unit tests backend</td>
+            <td><code>npm test -- --runInBand</code></td>
+            <td class="bad">FAIL</td>
+            <td>Compilacion TS falla en <code>src/services/jwt.service.ts</code> (uso invalido de <code>Set.add()</code> con 3 args).</td>
+          </tr>
+          <tr>
+            <td>Build backend</td>
+            <td><code>npm run build</code></td>
+            <td class="bad">FAIL</td>
+            <td>Gran cantidad de errores TS en multiples modulos; backend principal no esta en estado compilable.</td>
+          </tr>
+          <tr>
+            <td>Script test-auth</td>
+            <td><code>node scripts/test-auth.js</code></td>
+            <td class="bad">FAIL</td>
+            <td>Falla en Health Check porque no habia API principal levantada.</td>
+          </tr>
+          <tr>
+            <td>Script simple:test</td>
+            <td><code>npm run simple:test</code></td>
+            <td class="bad">FAIL</td>
+            <td>Tambien depende de servidor en <code>localhost:3000</code> previamente iniciado.</td>
+          </tr>
+          <tr>
+            <td>Smoke test servidor memoria</td>
+            <td><code>node simple-server-memory.js</code> + llamadas REST</td>
+            <td class="ok">OK</td>
+            <td><code>/health</code>, <code>/api/auth/applications</code>, <code>/api/auth/login</code>, <code>/api/auth/me</code>, <code>/api/users</code> funcionando.</td>
+          </tr>
+          <tr>
+            <td>Validacion login invalido (modo memoria)</td>
+            <td>Llamada login password incorrecta</td>
+            <td class="ok">OK</td>
+            <td>Retorna HTTP <code>401</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Salida resumida de prueba exitosa en modo memoria</h3>
+      <pre>{
+  "health_status": "healthy",
+  "apps_total": 2,
+  "login_success": true,
+  "login_user": "admin",
+  "me_user": "admin",
+  "me_roles": "admin",
+  "users_count": 5
+}</pre>
+    </section>
+
+    <section class="card">
+      <h2>Login: como funciona realmente</h2>
+      <h3>1) Backend principal (TypeScript, hoy roto al compilar)</h3>
+      <ul>
+        <li>Endpoint: <code>POST /api/v1/auth/login</code></li>
+        <li>Body requerido: <code>{ username, password, app_key }</code> (no <code>app_id</code>).</li>
+        <li>Respuesta: <code>token</code>, <code>refresh_token</code>, <code>user</code>, <code>expires_in</code>.</li>
+        <li>Endpoints utiles: <code>/api/v1/auth/refresh</code>, <code>/verify</code>, <code>/me</code>, <code>/logout</code>, <code>/applications</code>.</li>
+      </ul>
+
+      <h3>2) Servidor simple en memoria (funcionando ahora)</h3>
+      <ul>
+        <li>Endpoint: <code>POST /api/auth/login</code></li>
+        <li>Body requerido: <code>{ username, password, app_id }</code></li>
+        <li>Respuesta: <code>token</code> + datos de usuario (incluye <code>roles</code> y company).</li>
+        <li>Endpoints utiles: <code>/api/auth/me</code>, <code>/api/auth/applications</code>, <code>/api/users</code>.</li>
+      </ul>
+
+      <h3>Riesgo de integracion detectado</h3>
+      <p>Hay inconsistencia entre variantes: unas usan <code>app_key</code> y otras <code>app_id</code>, y tambien cambia el prefijo de ruta (<code>/api/v1/auth</code> vs <code>/api/auth</code>). Tu app externa debe apuntar a una sola variante y contrato fijo.</p>
+    </section>
+
+    <section class="card">
+      <h2>Que funciona y que no</h2>
+      <table>
+        <thead>
+          <tr><th>Modulo</th><th>Estado</th><th>Observacion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>API completa TypeScript</td><td class="bad">No operativa</td><td>No compila por multiples errores TS.</td></tr>
+          <tr><td>Autenticacion completa JWT (v1)</td><td class="warn">Implementada pero bloqueada</td><td>Codigo existe y rutas estan, pero build/test fallan.</td></tr>
+          <tr><td>Servidor memoria para pruebas</td><td class="ok">Operativo</td><td>Permite probar login y flujo base inmediatamente.</td></tr>
+          <tr><td>Scripts de pruebas</td><td class="warn">Parcial</td><td>Muchos scripts asumen API corriendo en 3000.</td></tr>
+          <tr><td>Docker compose desarrollo</td><td class="warn">No validado en esta sesion</td><td>Existe configuracion para Postgres+Redis+App.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Archivos clave revisados</h2>
+      <ul>
+        <li><code>data-access-gateway/src/app.ts</code></li>
+        <li><code>data-access-gateway/src/routes/auth.routes.ts</code></li>
+        <li><code>data-access-gateway/src/services/jwt.service.ts</code></li>
+        <li><code>data-access-gateway/src/middleware/auth.middleware.ts</code></li>
+        <li><code>data-access-gateway/src/models/User.ts</code></li>
+        <li><code>data-access-gateway/simple-server-memory.js</code></li>
+        <li><code>data-access-gateway/simple-server.js</code></li>
+        <li><code>data-access-gateway/scripts/test-auth.js</code></li>
+        <li><code>data-access-gateway/package.json</code></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Recomendacion para tu app externa</h2>
+      <ol>
+        <li>Para avanzar ya: integra temporalmente contra <code>simple-server-memory.js</code> usando <code>/api/auth/login</code> y <code>app_id</code>.</li>
+        <li>Para pasar a arquitectura final: corregir primero el backend principal TypeScript hasta que <code>npm run build</code> y <code>npm test</code> queden en verde.</li>
+        <li>Unificar contrato de login en todo el repo: decidir <code>app_key</code> o <code>app_id</code> y un solo prefijo de ruta.</li>
+        <li>Actualizar documentacion desfasada para evitar errores de integracion.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Conclusion</h2>
+      <p>El proyecto tiene mucha funcionalidad diseñada, pero actualmente el backend principal no esta listo para ejecutar por problemas de compilacion. Aun asi, existe una ruta viable para continuar: usar el servidor simple en memoria como entorno de integracion inmediata del login mientras se estabiliza el backend TypeScript.</p>
+    </section>
+  </div>
+</body>
+</html>

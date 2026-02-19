@@ -1,0 +1,223 @@
+{
+  "users": [
+    {
+      "user_id": 1,
+      "username": "admin",
+      "email": "admin@sistema.com",
+      "password_hash": "$2b$10$EhJu.B4X5fV.tD/DeuiwIeI1D0d291bL6l0elTUi4sUmWwHVgp55i",
+      "full_name": "Administrador del Sistema",
+      "roles": [
+        "admin"
+      ],
+      "company_id": null,
+      "company_name": null,
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.352Z",
+      "last_login": "2026-02-19T03:50:51.260Z"
+    },
+    {
+      "user_id": 2,
+      "username": "cas.admin",
+      "email": "admin@cas.com",
+      "password_hash": "$2b$10$BRh4SNgaq1Wv64wEyNzqNe0lIc6aC4H4YaQvDM41/QKiL1eCYB8WO",
+      "full_name": "Administrador CAS",
+      "roles": [
+        "company_admin"
+      ],
+      "company_id": "CAS",
+      "company_name": "Empresa CAS",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 3,
+      "username": "cas.responsable1",
+      "email": "responsable1@cas.com",
+      "password_hash": "$2b$10$BRh4SNgaq1Wv64wEyNzqNe0lIc6aC4H4YaQvDM41/QKiL1eCYB8WO",
+      "full_name": "Responsable 1 CAS",
+      "roles": [
+        "user_responsible"
+      ],
+      "company_id": "CAS",
+      "company_name": "Empresa CAS",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 4,
+      "username": "cas.responsable2",
+      "email": "responsable2@cas.com",
+      "password_hash": "$2b$10$BRh4SNgaq1Wv64wEyNzqNe0lIc6aC4H4YaQvDM41/QKiL1eCYB8WO",
+      "full_name": "Responsable 2 CAS",
+      "roles": [
+        "user_responsible"
+      ],
+      "company_id": "CAS",
+      "company_name": "Empresa CAS",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 5,
+      "username": "cas.control",
+      "email": "control@cas.com",
+      "password_hash": "$2b$10$BRh4SNgaq1Wv64wEyNzqNe0lIc6aC4H4YaQvDM41/QKiL1eCYB8WO",
+      "full_name": "Usuario Control CAS",
+      "roles": [
+        "user_control"
+      ],
+      "company_id": "CAS",
+      "company_name": "Empresa CAS",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 6,
+      "username": "can.admin",
+      "email": "admin@can.com",
+      "password_hash": "$2b$10$agNzk.smiGa22GeRJddYaukujYBb6p8h7xv0IV1efMlE.XaWS9MbK",
+      "full_name": "Administrador CAN",
+      "roles": [
+        "company_admin"
+      ],
+      "company_id": "CAN",
+      "company_name": "Empresa CAN",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 7,
+      "username": "can.responsable1",
+      "email": "responsable1@can.com",
+      "password_hash": "$2b$10$agNzk.smiGa22GeRJddYaukujYBb6p8h7xv0IV1efMlE.XaWS9MbK",
+      "full_name": "Responsable 1 CAN",
+      "roles": [
+        "user_responsible"
+      ],
+      "company_id": "CAN",
+      "company_name": "Empresa CAN",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 8,
+      "username": "can.responsable2",
+      "email": "responsable2@can.com",
+      "password_hash": "$2b$10$agNzk.smiGa22GeRJddYaukujYBb6p8h7xv0IV1efMlE.XaWS9MbK",
+      "full_name": "Responsable 2 CAN",
+      "roles": [
+        "user_responsible"
+      ],
+      "company_id": "CAN",
+      "company_name": "Empresa CAN",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 9,
+      "username": "can.control",
+      "email": "control@can.com",
+      "password_hash": "$2b$10$agNzk.smiGa22GeRJddYaukujYBb6p8h7xv0IV1efMlE.XaWS9MbK",
+      "full_name": "Usuario Control CAN",
+      "roles": [
+        "user_control"
+      ],
+      "company_id": "CAN",
+      "company_name": "Empresa CAN",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z",
+      "last_login": null
+    },
+    {
+      "user_id": 10,
+      "username": "persist.test",
+      "email": "persist@test.com",
+      "password_hash": "$2b$10$2VaxM53fDsndRsf4rsnRpO7AMHPa2ycyCVFyiSK3wi9lIJs2fpIpC",
+      "full_name": "Persist Test",
+      "roles": [
+        "user_control"
+      ],
+      "role": "user_control",
+      "company_id": "CAS",
+      "company_name": "Empresa CAS",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:53.695Z",
+      "last_login": "2026-02-19T03:47:53.767Z"
+    }
+  ],
+  "applications": [
+    {
+      "app_id": 1,
+      "app_name": "Demo App",
+      "app_key": "app_demo_123",
+      "app_secret": "secret_demo_456",
+      "description": "Aplicación de demostración",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z"
+    },
+    {
+      "app_id": 2,
+      "app_name": "Test App",
+      "app_key": "app_test_789",
+      "app_secret": "secret_test_012",
+      "description": "Aplicación de pruebas",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z"
+    }
+  ],
+  "roles": [
+    {
+      "role_id": 1,
+      "role_name": "admin",
+      "description": "Administrador del sistema",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z"
+    },
+    {
+      "role_id": 2,
+      "role_name": "company_admin",
+      "description": "Administrador de Empresa",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z"
+    },
+    {
+      "role_id": 3,
+      "role_name": "user_control",
+      "description": "Usuario Control",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z"
+    },
+    {
+      "role_id": 4,
+      "role_name": "user_responsible",
+      "description": "Usuario Responsable",
+      "is_active": true,
+      "created_at": "2026-02-19T03:47:52.353Z"
+    }
+  ],
+  "permissions": [
+    {
+      "permission_id": 1,
+      "user_id": 3,
+      "role_id": 3,
+      "app_id": 1,
+      "table_name": "users",
+      "actions": [
+        "read"
+      ],
+      "environment": "produccion",
+      "created_at": "2026-02-19T03:47:52.353Z"
+    }
+  ],
+  "nextUserId": 11,
+  "nextAppId": 3,
+  "nextRoleId": 4,
+  "nextPermissionId": 4
+}

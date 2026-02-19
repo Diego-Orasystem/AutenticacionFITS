@@ -1,0 +1,14 @@
+﻿# Runtime/deps
+node_modules/
+
+# Temporales
+__temporal_no_usado_2026-02-19/
+data-access-gateway/__temporal_no_usado_2026-02-19/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
